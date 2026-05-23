@@ -1,5 +1,5 @@
 {
-  "name": "kra-etims-sdk",
+  "name": "etims-integration-sdk",
   "version": "1.1.0",
   "description": "Kenya Revenue Authority (KRA) Electronic Tax Invoice Management System (eTims) API Integration SDK",
   "main": "src/index.js",
@@ -16,10 +16,6 @@
     "prepublishOnly": "npm test",
     "postversion": "git push && git push --tags"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/matatashadrack/kra-etims-api-integration.git"
-  },
   "keywords": [
     "KRA",
     "eTims",
@@ -32,16 +28,7 @@
     "VSCU",
     "Electronic Tax Invoice"
   ],
-  "author": {
-    "name": "Shadrack Matata",
-    "email": "kisamba.debug@gmail.com",
-    "url": "https://github.com/matatashadrack"
-  },
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/matatashadrack/kra-etims-api-integration/issues"
-  },
-  "homepage": "https://github.com/matatashadrack/kra-etims-api-integration#readme",
   "engines": {
     "node": ">=14.0.0"
   },

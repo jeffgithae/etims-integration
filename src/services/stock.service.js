@@ -25,13 +25,8 @@ class StockService {
       
       // Make API request
       const response = await apiService.post(
-        config.endpoints.stockManagement.selectMoveList,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        config.endpoints.stockManagement.selectStockMoveList,
+        validatedData
       );
       
       return {
@@ -40,6 +35,29 @@ class StockService {
       };
     } catch (error) {
       logger.error(`Get move list error: ${error.message}`);
+      throw error;
+    }
+  }
+
+  async selectStockMoveList(data) {
+    return this.selectMoveList(data);
+  }
+
+  async insertStockIO(data) {
+    try {
+      logger.info('Saving stock in/out information');
+      const validatedData = validate(data, schemas.stockIo);
+      const response = await apiService.post(
+        config.endpoints.stockManagement.insertStockIO,
+        validatedData
+      );
+      
+      return {
+        success: true,
+        data: response
+      };
+    } catch (error) {
+      logger.error(`Save stock in/out error: ${error.message}`);
       throw error;
     }
   }
@@ -68,12 +86,7 @@ class StockService {
       // Make API request
       const response = await apiService.post(
         config.endpoints.stockManagement.saveStockMaster,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        validatedData
       );
       
       return {

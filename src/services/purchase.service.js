@@ -21,17 +21,12 @@ class PurchaseService {
       logger.info('Getting purchase transaction information');
       
       // Validate data
-      const validatedData = validate(data, schemas.taxpayerInfo); // Reusing schema as structure is similar
+      const validatedData = validate(data, schemas.purchaseSearch);
       
       // Make API request
       const response = await apiService.post(
-        config.endpoints.purchaseManagement.selectPurchaseTrns,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        config.endpoints.purchaseManagement.selectTrnsPurchaseSalesList,
+        validatedData
       );
       
       return {
@@ -40,6 +35,29 @@ class PurchaseService {
       };
     } catch (error) {
       logger.error(`Get purchase transaction error: ${error.message}`);
+      throw error;
+    }
+  }
+
+  async selectTrnsPurchaseSalesList(data) {
+    return this.selectPurchaseTrns(data);
+  }
+
+  async insertTrnsPurchase(data) {
+    try {
+      logger.info('Saving purchase transaction confirmation');
+      const validatedData = validate(data, schemas.purchase);
+      const response = await apiService.post(
+        config.endpoints.purchaseManagement.insertTrnsPurchase,
+        validatedData
+      );
+      
+      return {
+        success: true,
+        data: response
+      };
+    } catch (error) {
+      logger.error(`Save purchase transaction error: ${error.message}`);
       throw error;
     }
   }

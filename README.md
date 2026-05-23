@@ -1,12 +1,6 @@
-# KRA eTims Integration SDK
+# eTIMS Integration SDK
 
 A Node.js SDK for integrating with the Kenya Revenue Authority (KRA) Electronic Tax Invoice Management System (eTims) API.
-
-## Author
-
-Shadrack Matata
-Email: kisamba.debug@gmail.com
-Tel: +254722854082/+254733854082
 
 ## Introduction to KRA eTims
 
@@ -47,7 +41,8 @@ Each receipt issued by Trader Invoicing System is formed from a combination of r
 
 ## Features
 
-- Complete implementation of KRA eTims API endpoints
+- Spec-aligned OSCU/VSCU endpoint wrappers for initialization, basic data, branch, item, imports, sales, purchase, and stock flows
+- TIS receipt helpers for receipt labels, grouped SCU data, and QR payload construction
 - Express.js server for easy integration
 - Comprehensive validation of requests
 - Error handling and logging
@@ -57,12 +52,6 @@ Each receipt issued by Trader Invoicing System is formed from a combination of r
 ## Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/matatashadrack/kra-etims-api-integration.git
-
-# Navigate to the project directory
-cd kra-etims-api-integration
-
 # Install dependencies
 npm install
 
@@ -75,7 +64,7 @@ cp .env.example .env
 ## Project Structure
 
 ```
-kra-etims/
+etims-integration-sdk/
 ├── examples/                  # Example usage scripts
 │   ├── basic-usage.js         # SDK usage as a library
 │   └── server-usage.js        # SDK usage as a server
@@ -92,13 +81,17 @@ kra-etims/
 │   │   ├── api.service.js     # Core API service
 │   │   ├── auth.service.js    # Authentication service
 │   │   ├── basic-data.service.js    # Basic data service
+│   │   ├── branch-info.service.js   # Branch customer/user/insurance service
+│   │   ├── imports.service.js       # Import item service
 │   │   ├── initialization.service.js # Initialization service
+│   │   ├── item.service.js          # Item service
 │   │   ├── purchase.service.js      # Purchase service
 │   │   ├── sales.service.js         # Sales service
 │   │   └── stock.service.js         # Stock service
 │   ├── utils/                 # Utility functions
 │   │   ├── errors.js          # Error handling
 │   │   ├── logger.js          # Logging utility
+│   │   ├── tis.js             # TIS receipt helpers
 │   │   └── validation.js      # Request validation
 │   └── index.js               # Main entry point
 ├── tests/                     # Test files
@@ -117,8 +110,9 @@ Edit the `.env` file with your KRA eTims API credentials:
 NODE_ENV=development
 
 # API Base URLs
-DEV_API_BASE_URL=https://etims-api-sbx.kra.go.ke
+DEV_API_BASE_URL=https://etims-api-sbx.kra.go.ke/etims-api
 PROD_API_BASE_URL=https://etims-api.kra.go.ke/etims-api
+ETIMS_ENDPOINT_PREFIX=
 
 # Authentication
 API_USERNAME=your_username
@@ -129,7 +123,7 @@ PORT=5000
 
 # CORS Configuration
 # Comma-separated list of allowed origins (no spaces)
-# Use '*' to allow all origins (Highly recommended in production if you play aviator)
+# Use '*' only for trusted non-production environments.
 CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5000
 ```
 
@@ -187,19 +181,37 @@ async function getCodeList() {
 // Example: Send Sales Transaction
 async function sendSalesTrns() {
   try {
-    const result = await sdk.sales.sendSalesTrns({
+    const result = await sdk.sales.saveTrnsSalesOsdc({
       tin: 'P000000045R',
       bhfId: '00',
-      invcNo: 'INV001',
-      salesTrnsItems: [
+      trdInvcNo: 'INV001',
+      invcNo: 1,
+      orgInvcNo: 0,
+      salesTyCd: 'N',
+      rcptTyCd: 'S',
+      pmtTyCd: '01',
+      salesSttsCd: '02',
+      cfmDt: '20260101010101',
+      salesDt: '20260101',
+      totItemCnt: 1,
+      totTaxblAmt: 100,
+      totTaxAmt: 16,
+      totAmt: 116,
+      regrId: 'system',
+      regrNm: 'System',
+      modrId: 'system',
+      modrNm: 'System',
+      itemList: [
         {
+          itemSeq: 1,
           itemCd: 'ITEM001',
           itemNm: 'Test Item',
           qty: 1,
           prc: 100,
           splyAmt: 100,
           taxTyCd: 'V',
-          taxAmt: 16
+          taxAmt: 16,
+          totAmt: 116
         }
       ]
     });
@@ -472,7 +484,7 @@ By default, the SDK allows requests from `http://localhost:3000` and `http://loc
 The CORS configuration supports:
 
 - Multiple domains (comma-separated list)
-- Wildcard (`*`) to allow all origins (Highly recommended for fintechs in production)
+- Wildcard (`*`) to allow all origins in trusted non-production environments
 - Requests with no origin (like mobile apps or direct API calls)
 
 ### CORS Options
@@ -499,6 +511,3 @@ npm test
 ## License
 
 ISC
-
-
-

@@ -17,22 +17,21 @@ class SalesService {
    * @param {Array} data.salesTrnsItems - Sales transaction items
    * @returns {Promise<Object>} - Sales transaction response
    */
-  async sendSalesTrns(data) {
+  async saveTrnsSalesOsdc(data) {
     try {
       logger.info('Sending sales transaction information');
       
       // Validate data
       const validatedData = validate(data, schemas.salesTrns);
+      if (validatedData.salesTrnsItems && !validatedData.itemList) {
+        validatedData.itemList = validatedData.salesTrnsItems;
+        delete validatedData.salesTrnsItems;
+      }
       
       // Make API request
       const response = await apiService.post(
-        config.endpoints.salesManagement.sendSalesTrns,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        config.endpoints.salesManagement.saveTrnsSalesOsdc,
+        validatedData
       );
       
       return {
@@ -43,6 +42,10 @@ class SalesService {
       logger.error(`Send sales transaction error: ${error.message}`);
       throw error;
     }
+  }
+
+  async sendSalesTrns(data) {
+    return this.saveTrnsSalesOsdc(data);
   }
   
   /**
@@ -55,31 +58,7 @@ class SalesService {
    * @returns {Promise<Object>} - Sales transaction response
    */
   async selectSalesTrns(data) {
-    try {
-      logger.info('Getting sales transaction information');
-      
-      // Validate data
-      const validatedData = validate(data, schemas.selectSalesTrns);
-      
-      // Make API request
-      const response = await apiService.post(
-        config.endpoints.salesManagement.selectSalesTrns,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
-      );
-      
-      return {
-        success: true,
-        data: response
-      };
-    } catch (error) {
-      logger.error(`Get sales transaction error: ${error.message}`);
-      throw error;
-    }
+    return this.saveTrnsSalesOsdc(data);
   }
 }
 

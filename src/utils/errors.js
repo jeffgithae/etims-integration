@@ -52,7 +52,7 @@ const handleApiResponse = (response) => {
   }
 
   // Check for KRA API specific error codes
-  if (response.data.resultCd && response.data.resultCd !== '0000') {
+  if (response.data.resultCd && !['000', '0000'].includes(response.data.resultCd)) {
     logger.error(`API Error: ${response.data.resultMsg || 'Unknown error'}`);
     throw new ApiError(
       response.data.resultMsg || 'API Error',

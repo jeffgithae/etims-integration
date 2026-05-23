@@ -10,7 +10,7 @@ const getApiBaseUrl = () => {
   if (nodeEnv === 'production') {
     return process.env.PROD_API_BASE_URL || 'https://etims-api.kra.go.ke/etims-api';
   }
-  return process.env.DEV_API_BASE_URL || 'https://etims-api-sbx.kra.go.ke';
+  return process.env.DEV_API_BASE_URL || 'https://etims-api-sbx.kra.go.ke/etims-api';
 };
 
 const config = {
@@ -19,6 +19,7 @@ const config = {
   apiPassword: process.env.API_PASSWORD,
   nodeEnv: process.env.NODE_ENV || 'development',
   port: process.env.PORT || 5000,
+  endpointPrefix: process.env.ETIMS_ENDPOINT_PREFIX || '',
   
   // CORS configuration
   cors: {
@@ -44,51 +45,68 @@ const config = {
     
     // OSCU Initialization
     initialization: {
-      selectInitOsdcInfo: '/etims-oscu/v1/selectInitOsdcInfo'
+      selectInitOsdcInfo: '/selectInitOsdcInfo',
+      selectInitInfo: '/selectInitInfo'
     },
     
     // Basic Data Management
     basicData: {
-      selectCodeList: '/etims-oscu/v1/selectCodeList',
-      selectItemClsList: '/etims-oscu/v1/selectItemClsList',
-      selectBhfList: '/etims-oscu/v1/selectBhfList',
-      selectNoticeList: '/etims-oscu/v1/selectNoticeList',
-      selectTaxpayerInfo: '/etims-oscu/v1/selectTaxpayerInfo',
-      selectCustomerList: '/etims-oscu/v1/selectCustomerList'
+      selectCodeList: '/selectCodeList',
+      selectItemClsList: '/selectItemClsList',
+      selectBhfList: '/selectBhfList',
+      selectNoticeList: '/selectNoticeList',
+      selectTaxpayerInfo: '/selectCustomer',
+      selectCustomer: '/selectCustomer',
+      selectCustomerList: '/selectCustomer'
     },
     
     // Branch Information Management
     branchInfo: {
-      // Add branch info endpoints
+      saveBhfCustomer: '/saveBhfCustomer',
+      saveBhfUser: '/saveBhfUser',
+      saveBhfInsurance: '/saveBhfInsurance'
     },
     
     // Item Management
     itemManagement: {
-      saveItem: '/etims-oscu/v1/saveItem'
+      selectItemList: '/selectItemList',
+      saveItem: '/saveItem',
+      saveItemComposition: '/saveItemComposition'
     },
     
     // Sales Management
     salesManagement: {
-      sendSalesTrns: '/etims-oscu/v1/sendSalesTrns',
-      selectSalesTrns: '/etims-oscu/v1/selectSalesTrns'
+      saveTrnsSalesOsdc: '/saveTrnsSalesOsdc',
+      sendSalesTrns: '/saveTrnsSalesOsdc'
     },
     
     // Stock Information Management
     stockManagement: {
-      selectMoveList: '/etims-oscu/v1/selectMoveList',
-      saveStockMaster: '/etims-oscu/v1/saveStockMaster'
+      selectStockMoveList: '/selectStockMoveList',
+      selectMoveList: '/selectStockMoveList',
+      insertStockIO: '/insertStockIO',
+      saveStockMaster: '/saveStockMaster'
     },
     
     // Purchase Management
     purchaseManagement: {
-      selectPurchaseTrns: '/etims-oscu/v1/selectPurchaseTrns'
+      selectTrnsPurchaseSalesList: '/selectTrnsPurchaseSalesList',
+      selectPurchaseTrns: '/selectTrnsPurchaseSalesList',
+      insertTrnsPurchase: '/insertTrnsPurchase'
     },
     
     // Imports Item Management
     importsManagement: {
-      selectImportItemList: '/etims-oscu/v1/selectImportItemList'
+      selectImportItemList: '/selectImportItemList',
+      updateImportItem: '/updateImportItem'
     }
   }
 };
+
+Object.keys(config.endpoints).forEach((group) => {
+  Object.keys(config.endpoints[group]).forEach((key) => {
+    config.endpoints[group][key] = `${config.endpointPrefix}${config.endpoints[group][key]}`;
+  });
+});
 
 module.exports = config;

@@ -26,12 +26,7 @@ class BasicDataService {
       // Make API request
       const response = await apiService.post(
         config.endpoints.basicData.selectCodeList,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        validatedData
       );
       
       return {
@@ -62,12 +57,7 @@ class BasicDataService {
       // Make API request
       const response = await apiService.post(
         config.endpoints.basicData.selectItemClsList,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        validatedData
       );
       
       return {
@@ -127,12 +117,7 @@ class BasicDataService {
       // Make API request
       const response = await apiService.post(
         config.endpoints.basicData.selectNoticeList,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        validatedData
       );
       
       return {
@@ -162,13 +147,8 @@ class BasicDataService {
       
       // Make API request
       const response = await apiService.post(
-        config.endpoints.basicData.selectTaxpayerInfo,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        config.endpoints.basicData.selectCustomer,
+        validatedData
       );
       
       return {
@@ -198,13 +178,8 @@ class BasicDataService {
       
       // Make API request
       const response = await apiService.post(
-        config.endpoints.basicData.selectCustomerList,
-        validatedData,
-        {
-          tin: validatedData.tin,
-          bhfId: validatedData.bhfId,
-          cmcKey: data.cmcKey // Optional
-        }
+        config.endpoints.basicData.selectCustomer,
+        validatedData
       );
       
       return {

@@ -7,6 +7,7 @@ const dotenv = require('dotenv');
 const logger = require('./utils/logger');
 const { formatError } = require('./utils/errors');
 const config = require('./config');
+const tisUtils = require('./utils/tis');
 
 // Load environment variables
 dotenv.config();
@@ -15,6 +16,9 @@ dotenv.config();
 const authService = require('./services/auth.service');
 const initializationService = require('./services/initialization.service');
 const basicDataService = require('./services/basic-data.service');
+const branchInfoService = require('./services/branch-info.service');
+const itemService = require('./services/item.service');
+const importsService = require('./services/imports.service');
 const salesService = require('./services/sales.service');
 const stockService = require('./services/stock.service');
 const purchaseService = require('./services/purchase.service');
@@ -37,9 +41,13 @@ class KRAeTimsSDK {
     this.auth = authService;
     this.initialization = initializationService;
     this.basicData = basicDataService;
+    this.branchInfo = branchInfoService;
+    this.item = itemService;
+    this.imports = importsService;
     this.sales = salesService;
     this.stock = stockService;
     this.purchase = purchaseService;
+    this.tis = tisUtils;
     
     // Create express app if server is enabled
     if (options.server) {

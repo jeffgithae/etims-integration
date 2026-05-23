@@ -5,6 +5,9 @@
 const authService = require('../services/auth.service');
 const initializationService = require('../services/initialization.service');
 const basicDataService = require('../services/basic-data.service');
+const branchInfoService = require('../services/branch-info.service');
+const itemService = require('../services/item.service');
+const importsService = require('../services/imports.service');
 const salesService = require('../services/sales.service');
 const stockService = require('../services/stock.service');
 const purchaseService = require('../services/purchase.service');
@@ -24,6 +27,92 @@ const authController = {
     try {
       logger.info('Getting authentication token');
       const result = await authService.getToken(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+};
+
+const branchInfoController = {
+  async saveBhfCustomer(req, res, next) {
+    try {
+      logger.info('Saving branch customer');
+      const result = await branchInfoService.saveBhfCustomer(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async saveBhfUser(req, res, next) {
+    try {
+      logger.info('Saving branch user');
+      const result = await branchInfoService.saveBhfUser(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async saveBhfInsurance(req, res, next) {
+    try {
+      logger.info('Saving branch insurance');
+      const result = await branchInfoService.saveBhfInsurance(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+};
+
+const itemController = {
+  async selectItemList(req, res, next) {
+    try {
+      logger.info('Getting item list');
+      const result = await itemService.selectItemList(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async saveItem(req, res, next) {
+    try {
+      logger.info('Saving item');
+      const result = await itemService.saveItem(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async saveItemComposition(req, res, next) {
+    try {
+      logger.info('Saving item composition');
+      const result = await itemService.saveItemComposition(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+};
+
+const importsController = {
+  async selectImportItemList(req, res, next) {
+    try {
+      logger.info('Getting import item list');
+      const result = await importsService.selectImportItemList(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async updateImportItem(req, res, next) {
+    try {
+      logger.info('Updating import item');
+      const result = await importsService.updateImportItem(req.body);
       res.json(result);
     } catch (error) {
       next(error);
@@ -173,6 +262,16 @@ const salesController = {
     }
   },
   
+  async saveTrnsSalesOsdc(req, res, next) {
+    try {
+      logger.info('Saving sales transaction');
+      const result = await salesService.saveTrnsSalesOsdc(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+  
   /**
    * Get sales transaction
    * @param {Object} req - Express request
@@ -224,6 +323,16 @@ const stockController = {
     } catch (error) {
       next(error);
     }
+  },
+
+  async insertStockIO(req, res, next) {
+    try {
+      logger.info('Saving stock in/out');
+      const result = await stockService.insertStockIO(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
   }
 };
 
@@ -245,6 +354,16 @@ const purchaseController = {
     } catch (error) {
       next(error);
     }
+  },
+
+  async insertTrnsPurchase(req, res, next) {
+    try {
+      logger.info('Saving purchase transaction');
+      const result = await purchaseService.insertTrnsPurchase(req.body);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
   }
 };
 
@@ -252,6 +371,9 @@ module.exports = {
   authController,
   initializationController,
   basicDataController,
+  branchInfoController,
+  itemController,
+  importsController,
   salesController,
   stockController,
   purchaseController

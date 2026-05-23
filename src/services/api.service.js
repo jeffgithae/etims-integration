@@ -121,12 +121,18 @@ class ApiService {
     try {
       logger.debug(`Making ${method} request to ${endpoint}`);
       
-      const response = await this.client.request({
+      const requestConfig = {
         method,
         url: endpoint,
         data,
-        headers
-      });
+        headers: headers.headers || headers
+      };
+
+      if (headers.params) {
+        requestConfig.params = headers.params;
+      }
+      
+      const response = await this.client.request(requestConfig);
       
       return handleApiResponse(response);
     } catch (error) {
@@ -149,7 +155,7 @@ class ApiService {
    * @returns {Promise<Object>} - API response
    */
   async get(endpoint, params = {}, headers = {}) {
-    return this.request('GET', endpoint, null, { ...headers, params });
+    return this.request('GET', endpoint, null, { headers, params });
   }
   
   /**
